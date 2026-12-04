@@ -557,6 +557,7 @@ var (
 		"vcn_management":                         EXCEPTION_NO_FUZZER,
 		"vibrator":                               EXCEPTION_NO_FUZZER,
 		"vibrator_manager":                       EXCEPTION_NO_FUZZER,
+		"viper.control":                          EXCEPTION_NO_FUZZER,
 		"multisensory_manager":                   EXCEPTION_NO_FUZZER,
 		"virtualdevice":                          EXCEPTION_NO_FUZZER,
 		"virtualdevice_native":                   EXCEPTION_NO_FUZZER,
