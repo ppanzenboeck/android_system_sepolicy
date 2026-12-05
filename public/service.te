@@ -271,6 +271,10 @@ type uwb_service, app_api_service, system_server_service, service_manager_type;
 type vcn_management_service, app_api_service, ephemeral_app_api_service, system_server_service, service_manager_type;
 type vibrator_service, app_api_service, ephemeral_app_api_service, system_server_service, service_manager_type;
 type vibrator_manager_service, app_api_service, ephemeral_app_api_service, system_server_service, service_manager_type;
+# ViPER4Android DSP control channel (viper.control): served by the libv4a_aidl.so
+# effect library dlopen'ed into the audio HAL (hal_audio_default), consumed by the
+# ViPER4Android priv-app. Declared public so vendor policy can name it.
+type viper_control_service, hal_service_type, service_manager_type;
 type virtual_device_service, app_api_service, system_server_service, service_manager_type;
 type virtual_device_native_service, app_api_service, ephemeral_app_api_service, system_server_service, service_manager_type;
 type voiceinteraction_service, app_api_service, ephemeral_app_api_service, system_server_service, service_manager_type;

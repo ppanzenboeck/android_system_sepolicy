@@ -6,7 +6,7 @@ net_domain(priv_app)
 # Access bluetooth.
 bluetooth_domain(priv_app)
 
-# ViPER4Android: look up the viper.control DSP service served by audioserver.
+# ViPER4Android: look up the viper.control DSP service served by the audio HAL.
 allow priv_app servicemanager:service_manager list;
 allow priv_app viper_control_service:service_manager find;
 
