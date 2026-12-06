@@ -43,4 +43,5 @@
     mmd_setup
     contextual_mode_service
     system_server_wrapfd
+    viper_control_service
   ))
