@@ -30,7 +30,13 @@ userdebug_or_eng(`
 ')
 
 add_service(audioserver, audioserver_service)
-add_service(audioserver, viper_control_service)
+# ViPER4Android: viper.control is registered by the libv4a_aidl.so effect library
+# dlopen'ed into the audio HAL (hal_audio_default), not by audioserver itself.
+# add_service() would emit neverallow { domain -audioserver } ... add, which
+# collides with the vendor grant in vendor/hal_audio_default.te. Grant audioserver
+# the same add/find rights, but exclude HAL server domains from the neverallow.
+allow audioserver viper_control_service:service_manager { add find };
+neverallow { domain -audioserver -halserverdomain } viper_control_service:service_manager add;
 allow audioserver activity_service:service_manager find;
 allow audioserver appops_service:service_manager find;
 allow audioserver batterystats_service:service_manager find;
